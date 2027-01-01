@@ -1,0 +1,171 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff0f3;
+    color: #333;
+}
+
+.resident-browse-beds-page {
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #741b35;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.page-header nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.page-header nav a {
+    color: #741b35;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.page-header nav a:hover {
+    color: #b8325a;
+}
+
+.browse-beds-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.browse-beds-filters input,
+.browse-beds-filters select {
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.browse-beds-filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.browse-beds-filters button {
+    background: #741b35;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.browse-beds-filters button:hover {
+    background: #9b294b;
+}
+
+.browse-beds-filters > a {
+    color: #741b35;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.resident-browse-beds-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.resident-browse-beds-table th,
+.resident-browse-beds-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.resident-browse-beds-table th {
+    background: #fce4eb;
+    color: #741b35;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-active,
+.status-available {
+    background: #d9f5e3;
+    color: #16743b;
+}
+
+.status-inactive {
+    background: #ffe0e0;
+    color: #a32121;
+}
+
+.status-occupied {
+    background: #fff0cc;
+    color: #986600;
+}
+
+.apply-bed-btn {
+    display: inline-block;
+    background: #741b35;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.apply-bed-btn:hover {
+    background: #a12c50;
+}
+
+@media (max-width: 600px) {
+    .resident-browse-beds-page {
+        padding: 15px;
+    }
+
+    .browse-beds-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .browse-beds-filters input,
+    .browse-beds-filters select {
+        width: 100%;
+    }
+}

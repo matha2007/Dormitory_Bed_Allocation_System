@@ -1,0 +1,178 @@
+/* Warden dashboard (sidebar layout comes from dashboard.css) */
+
+.warden-dashboard {
+    width: 100%;
+    max-width: 1150px;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    color: #701c3a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* Statistics Cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+    color: #701c3a;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.stat-card span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* Stat icons */
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.icon-maroon { background-color: #f8e3ea; color: #801f43; }
+.icon-green  { background-color: #d9f2df; color: #216b3b; }
+.icon-orange { background-color: #ffe9cc; color: #c76a00; }
+
+/* Dormitory Allocation Overview */
+
+.overview-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.overview-section h2 {
+    color: #701c3a;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.allocation-overview-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.allocation-overview-table th,
+.allocation-overview-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+}
+
+.allocation-overview-table th {
+    background-color: #f8eef2;
+    color: #701c3a;
+    font-size: 14px;
+}
+
+.allocation-overview-table td {
+    font-size: 14px;
+}
+
+#allocation-overview-empty-row {
+    color: #777;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Request Status */
+
+.status-badge {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.status-pending {
+    color: #a66a00;
+    background-color: #fff3cd;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status-approved,
+.status-allocated,
+.status-completed {
+    color: #216b3b;
+    background-color: #d9f2df;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status-rejected {
+    color: #a12626;
+    background-color: #f8d7da;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .overview-section {
+        padding: 15px;
+    }
+}

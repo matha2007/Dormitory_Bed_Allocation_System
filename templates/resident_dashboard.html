@@ -1,0 +1,107 @@
+
+{% extends "resident_base.html" %}
+
+{% block title %}Resident Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/resident_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="resident-dashboard" id="resident-dashboard-page">
+
+    <header class="dashboard-header">
+        <div>
+            <h1 id="resident-dashboard-title">Resident Dashboard</h1>
+            <p id="resident-dashboard-welcome">
+                Welcome back, {{ user_name }}!
+            </p>
+        </div>
+    </header>
+
+    <section class="stats-grid" id="resident-stats-grid">
+
+        <div class="stat-card" id="stat-total-requests">
+            <h3>Total Requests</h3>
+            <p class="stat-value" id="total-requests-value">
+                {{ stats.total_requests }}
+            </p>
+            <small>All time</small>
+        </div>
+
+        <div class="stat-card" id="stat-approved-requests">
+            <h3>Approved Requests</h3>
+            <p class="stat-value" id="approved-requests-value">
+                {{ stats.approved_requests }}
+            </p>
+            <small>Awaiting allocation</small>
+        </div>
+
+        <div class="stat-card" id="stat-allocated-beds">
+            <h3>Allocated Beds</h3>
+            <p class="stat-value" id="allocated-beds-value">
+                {{ stats.allocated_beds }}
+            </p>
+            <small>Allocated or completed</small>
+        </div>
+
+        <div class="stat-card" id="stat-active-requests">
+            <h3>Active Requests</h3>
+            <p class="stat-value" id="active-requests-value">
+                {{ stats.active_requests }}
+            </p>
+            <small>In progress</small>
+        </div>
+
+    </section>
+
+    <section class="allocation-section" id="current-bed-allocation-status">
+
+        <h2 id="current-bed-allocation-status-title">
+            Current Bed Allocation Status
+        </h2>
+
+        <div class="table-container">
+            <table class="allocation-status-table"
+                   id="resident-allocation-status-table">
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Bed Number</th>
+                        <th>Request Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% if status_rows %}
+                        {% for row in status_rows %}
+                        <tr>
+                            <td>{{ row.request_id }}</td>
+                            <td>{{ row.bed_number }}</td>
+                            <td>{{ row.request_date }}</td>
+                            <td>
+                                <span class="status-badge status-{{ row.status_class }}">
+                                    {{ row.status_label }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr id="resident-allocation-empty-row">
+                            <td colspan="4">No bed requests yet</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

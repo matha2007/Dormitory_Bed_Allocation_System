@@ -1,0 +1,182 @@
+
+/* RESIDENT HISTORY PAGE */
+
+.resident-history-page {
+    padding: 30px;
+    width: 100%;
+}
+
+.history-header {
+    margin-bottom: 25px;
+}
+
+.history-header h1 {
+    font-size: 28px;
+    color: #263449;
+    margin-bottom: 8px;
+}
+
+.history-header p {
+    color: #718096;
+    font-size: 15px;
+}
+
+.history-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 180px;
+}
+
+.history-filter-btn,
+.history-reset-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.history-filter-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.history-filter-btn:hover {
+    background: #1d4ed8;
+}
+
+.history-reset-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.history-reset-btn:hover {
+    background: #cbd5e1;
+}
+
+.history-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.history-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.history-table td {
+    padding: 14px 12px;
+    color: #475569;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-under-review {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-allocated {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-completed {
+    background: #ccfbf1;
+    color: #115e59;
+}
+
+#resident-history-empty-row td {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+}
+
+@media (max-width: 768px) {
+    .resident-history-page {
+        padding: 15px;
+    }
+
+    .history-filters {
+        align-items: stretch;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        width: 100%;
+    }
+
+    .history-header h1 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Resident{% endblock %} | Dormitory Beds</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+{% set endpoint = request.endpoint %}
+
+<div class="portal-layout">
+
+    <aside class="sidebar" id="resident-sidebar">
+
+        <div class="sidebar-brand">
+            <img src="{{ url_for('static', filename='images/bed-icon.svg') }}"
+                 alt="Bed icon" class="brand-icon">
+            <span class="brand-title">Dormitory Beds</span>
+        </div>
+
+        <nav id="resident-nav">
+            <ul class="nav-menu">
+
+                <li>
+                    <a id="nav-resident-dashboard"
+                       href="{{ url_for('dashboard.resident_dashboard') }}"
+                       class="{% if endpoint == 'dashboard.resident_dashboard' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a id="nav-resident-browse-beds"
+                       href="{{ url_for('resident.browse_beds') }}"
+                       class="{% if endpoint in ['resident.browse_beds', 'resident.bed_request'] %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M20 20l-4-4"/>
+                        </svg>
+                        <span>Browse Beds</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a id="nav-resident-my-requests"
+                       href="{{ url_for('resident.my_requests') }}"
+                       class="{% if endpoint == 'resident.my_requests' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="5" y="4" width="14" height="17" rx="2"/>
+                            <path d="M9 3h6v3H9zM9 13l2 2 4-4"/>
+                        </svg>
+                        <span>My Requests</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a id="nav-resident-history"
+                       href="{{ url_for('resident.resident_history') }}"
+                       class="{% if endpoint == 'resident.resident_history' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/>
+                        </svg>
+                        <span>History</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="user-profile">
+            <p class="user-name" id="resident-user-name">
+                {{ session.get('user_name', 'Resident') }}
+            </p>
+            <p class="user-role">Resident</p>
+
+            <a class="logout-link" id="resident-logout-link"
+               href="{{ url_for('auth.logout') }}">
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="portal-main">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

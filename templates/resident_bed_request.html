@@ -1,0 +1,120 @@
+
+{% extends "resident_base.html" %}
+
+{% block title %}Submit Bed Request{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/resident_bed_request.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="resident-bed-request-page"
+         id="resident-bed-request-page">
+
+    <header class="page-header">
+
+        <h1>Submit Bed Request</h1>
+
+        <p>
+            Choose a bed and provide a reason for your request.
+        </p>
+
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-card">
+
+        <form
+            method="POST"
+            action="{{ url_for('resident.bed_request') }}"
+            id="bed-request-form"
+            novalidate
+        >
+
+            <div class="form-group">
+
+                <label for="bed_id">
+                    Select Bed
+                </label>
+
+                <select name="bed_id" id="bed_id">
+
+                    <option value="">
+                        Select a bed
+                    </option>
+
+                    {% for bed in beds %}
+
+                    <option
+                        value="{{ bed.id }}"
+                        {% if selected_bed_id|string == bed.id|string %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ bed.bed_number }}
+                        - Room {{ bed.room_number }}
+                        - Floor {{ bed.floor }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="request_reason">
+                    Request Reason
+                </label>
+
+                <textarea
+                    name="request_reason"
+                    id="request_reason"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="Explain why you need this bed..."
+                >{{ request_reason }}</textarea>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn-submit"
+                    id="bed-request-submit-btn"
+                >
+                    Submit Request
+                </button>
+
+                <a
+                    href="{{ url_for('resident.browse_beds') }}"
+                    class="btn-cancel"
+                    id="bed-request-cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

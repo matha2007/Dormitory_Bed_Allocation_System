@@ -1,0 +1,190 @@
+
+{% extends "resident_base.html" %}
+
+{% block title %}Browse Beds{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/resident_browse_beds.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="resident-browse-beds-page"
+         id="resident-browse-beds-page">
+
+    <header class="page-header">
+
+        <h1 id="resident-browse-beds-title">
+            Browse Beds
+        </h1>
+
+        <p id="resident-browse-beds-subtitle">
+            View available beds and apply from the table
+        </p>
+
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET"
+          action="{{ url_for('resident.browse_beds') }}"
+          class="browse-beds-filters"
+          id="resident-browse-filter-form">
+
+        <input
+            type="text"
+            name="search"
+            id="resident-search-beds"
+            placeholder="Search by bed number or room number"
+            value="{{ search }}"
+        >
+
+        <select name="floor" id="resident-floor-filter">
+
+            <option value="all">All Floors</option>
+
+            {% for floor in floors %}
+
+                <option
+                    value="{{ floor }}"
+                    {% if selected_floor|string == floor|string %}
+                        selected
+                    {% endif %}
+                >
+                    Floor {{ floor }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select name="status" id="resident-status-filter">
+
+            <option value="active"
+                {% if selected_status == 'active' %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="all"
+                {% if selected_status == 'all' %}selected{% endif %}>
+                All Statuses
+            </option>
+
+            <option value="inactive"
+                {% if selected_status == 'inactive' %}selected{% endif %}>
+                Inactive
+            </option>
+
+            <option value="occupied"
+                {% if selected_status == 'occupied' %}selected{% endif %}>
+                Occupied
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Search / Filter
+        </button>
+
+        <a href="{{ url_for('resident.browse_beds') }}">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="resident-browse-beds-table"
+               id="resident-browse-beds-table">
+
+            <thead>
+                <tr>
+                    <th>Bed ID</th>
+                    <th>Bed Number</th>
+                    <th>Room Number</th>
+                    <th>Floor</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if beds %}
+
+                    {% for bed in beds %}
+
+                    <tr>
+
+                        <td>{{ bed.bed_id }}</td>
+
+                        <td>{{ bed.bed_number }}</td>
+
+                        <td>{{ bed.room_number }}</td>
+
+                        <td>{{ bed.floor }}</td>
+
+                        <td>
+                            <span class="status-badge status-{{ bed.status_class }}">
+                                {{ bed.status_label }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if bed.can_apply %}
+
+                                <a
+                                    href="{{ url_for('resident.bed_request', bed_id=bed.id) }}"
+                                    class="apply-bed-btn"
+                                    id="apply-bed-{{ bed.id }}-btn"
+                                >
+                                    Apply
+                                </a>
+
+                            {% elif bed.status_label|lower in ['active', 'available'] %}
+
+                                <span>Already Requested</span>
+
+                            {% else %}
+
+                                <span>Not Available</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr id="resident-browse-beds-empty-row">
+                        <td colspan="6">
+                            No beds found.
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

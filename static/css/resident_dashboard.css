@@ -1,0 +1,164 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff0f3;
+    color: #333;
+}
+
+.resident-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    color: #741b35;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #666;
+}
+
+.dashboard-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.dashboard-header nav a {
+    text-decoration: none;
+    color: #741b35;
+    font-weight: bold;
+}
+
+.dashboard-header nav a:hover {
+    color: #b8325a;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #8e2445;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.stat-card h3 {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #741b35;
+    margin-bottom: 10px;
+}
+
+.stat-card small {
+    color: #888;
+}
+
+.allocation-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.allocation-section h2 {
+    color: #741b35;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.allocation-status-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.allocation-status-table th,
+.allocation-status-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.allocation-status-table th {
+    background: #fce4eb;
+    color: #741b35;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-approved,
+.status-allocated,
+.status-completed {
+    background: #d9f5e3;
+    color: #16743b;
+}
+
+.status-pending {
+    background: #fff0cc;
+    color: #986600;
+}
+
+.status-rejected {
+    background: #ffe0e0;
+    color: #a32121;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .resident-dashboard {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

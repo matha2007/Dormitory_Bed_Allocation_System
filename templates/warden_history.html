@@ -1,0 +1,157 @@
+
+{% extends "warden_base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/warden_history.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="warden-history-page" id="warden-history-page">
+
+    <div class="history-header">
+        <h1 id="warden-history-title">History</h1>
+        <p id="warden-history-subtitle">
+            Overall dormitory allocation history
+        </p>
+    </div>
+
+    <form method="GET"
+          action="{{ url_for('warden.warden_history') }}"
+          class="history-filters"
+          id="warden-history-filter-form">
+
+        <div class="filter-group">
+            <label for="warden-history-date-filter">
+                Select Date
+            </label>
+
+            <input
+                type="date"
+                id="warden-history-date-filter"
+                name="date"
+                value="{{ selected_date }}"
+                onchange="this.form.submit()"
+            >
+        </div>
+
+        <div class="filter-group">
+            <label for="warden-history-status-filter">
+                Select Status
+            </label>
+
+            <select
+                id="warden-history-status-filter"
+                name="status"
+                onchange="this.form.submit()"
+            >
+
+                <option value="all"
+                    {% if selected_status == 'all' %}selected{% endif %}>
+                    All Status
+                </option>
+
+                <option value="pending"
+                    {% if selected_status == 'pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="under review"
+                    {% if selected_status == 'under review' %}selected{% endif %}>
+                    Under Review
+                </option>
+
+                <option value="approved"
+                    {% if selected_status == 'approved' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="rejected"
+                    {% if selected_status == 'rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="allocated"
+                    {% if selected_status == 'allocated' %}selected{% endif %}>
+                    Allocated
+                </option>
+
+                <option value="completed"
+                    {% if selected_status == 'completed' %}selected{% endif %}>
+                    Completed
+                </option>
+
+            </select>
+        </div>
+
+        <a href="{{ url_for('warden.warden_history') }}"
+           class="history-reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="history-table-container">
+
+        <table class="history-table" id="warden-history-table">
+
+            <thead>
+                <tr>
+                    <th>Bed Number</th>
+                    <th>Resident</th>
+                    <th>Allocation Date</th>
+                    <th>Completion Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if history_rows %}
+
+                    {% for item in history_rows %}
+
+                    <tr>
+                        <td>{{ item.bed_number }}</td>
+
+                        <td>{{ item.resident_name }}</td>
+
+                        <td>
+                            {{ item.allocation_date or '—' }}
+                        </td>
+
+                        <td>
+                            {{ item.completion_date or '—' }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ item.status|lower|replace(' ', '-') }}">
+                                {{ item.status|title }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr id="warden-history-empty-row">
+                        <td colspan="5">
+                            No history records found.
+                        </td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

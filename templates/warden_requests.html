@@ -1,0 +1,120 @@
+
+{% extends "warden_base.html" %}
+
+{% block title %}Requests{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/warden_workflow.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="warden-workflow-page" id="warden-requests-page">
+
+    <div class="workflow-header">
+        <h1 id="warden-requests-title">Requests</h1>
+        <p id="warden-requests-subtitle">
+            Approve or reject pending bed requests
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="workflow-messages">
+                {% for category, message in messages %}
+                    <div class="workflow-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="workflow-table-container">
+
+        <table class="workflow-table" id="warden-requests-table">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Bed Number</th>
+                    <th>Room</th>
+                    <th>Resident</th>
+                    <th>Reason</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% if requests %}
+
+                    {% for item in requests %}
+                    <tr>
+
+                        <td>REQ-{{ "%03d"|format(item.id) }}</td>
+                        <td>{{ item.bed_number }}</td>
+                        <td>{{ item.room_number }}</td>
+                        <td>{{ item.resident_name }}</td>
+                        <td>{{ item.reason or 'Not provided' }}</td>
+                        <td>{{ item.request_date }}</td>
+
+                        <td>
+                            <span class="status-badge status-{{ item.status|lower|replace(' ', '-') }}">
+                                {{ item.status|title }}
+                            </span>
+                        </td>
+
+                        <td class="workflow-actions">
+
+                            {% if item.status|lower in ['pending', 'under review'] %}
+
+                                <form method="POST"
+                                      action="{{ url_for('warden.approve_request', request_id=item.id) }}">
+
+                                    <button type="submit"
+                                            id="approve-request-{{ item.id }}-btn"
+                                            class="approve-request-btn btn-approve-request">
+                                        Approve
+                                    </button>
+
+                                </form>
+
+                                <form method="POST"
+                                      action="{{ url_for('warden.reject_request', request_id=item.id) }}">
+
+                                    <button type="submit"
+                                            id="reject-request-{{ item.id }}-btn"
+                                            class="reject-request-btn btn-reject-request">
+                                        Reject
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+                                <span>—</span>
+                            {% endif %}
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr id="warden-requests-empty-row">
+                        <td colspan="8">No bed requests found.</td>
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

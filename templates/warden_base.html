@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Hostel Warden{% endblock %} | Dormitory Beds</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+{% set endpoint = request.endpoint %}
+
+<div class="portal-layout">
+
+    <aside class="sidebar" id="warden-sidebar">
+
+        <div class="sidebar-brand">
+            <img src="{{ url_for('static', filename='images/bed-icon.svg') }}"
+                 alt="Bed icon" class="brand-icon">
+            <span class="brand-title">Dormitory Beds</span>
+        </div>
+
+        <nav id="warden-nav">
+            <ul class="nav-menu">
+                <li>
+                    <a id="nav-warden-dashboard"
+                       href="{{ url_for('dashboard.warden_dashboard') }}"
+                       class="{% if endpoint == 'dashboard.warden_dashboard' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="nav-warden-beds"
+                       href="{{ url_for('warden.warden_beds') }}"
+                       class="{% if endpoint in ('warden.warden_beds', 'warden.add_bed') %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6M3 14h18v4M3 11h18v3M6 11V9h5v2"/></svg><span>Beds</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="nav-warden-requests"
+                       href="{{ url_for('warden.warden_requests') }}"
+                       class="{% if endpoint == 'warden.warden_requests' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg><span>Requests</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="nav-warden-bed-allocation"
+                       href="{{ url_for('warden.warden_bed_allocation') }}"
+                       class="{% if endpoint == 'warden.warden_bed_allocation' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Bed Allocation</span>
+                    </a>
+                </li>
+                <li>
+                    <a id="nav-warden-history"
+                       href="{{ url_for('warden.warden_history') }}"
+                       class="{% if endpoint == 'warden.warden_history' %}active{% endif %}">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>History</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-profile">
+            <p class="user-name" id="warden-user-name">{{ session.get('user_name', 'Warden') }}</p>
+            <p class="user-role">Hostel Warden</p>
+            <a class="logout-link" id="warden-logout-link"
+               href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="portal-main">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

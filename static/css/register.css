@@ -1,0 +1,171 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Full page layout */
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fce7ec;
+    padding: 30px 15px;
+}
+
+/* Registration card */
+.register-card {
+    width: 100%;
+    max-width: 450px;
+    background-color: #ffffff;
+    padding: 40px 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(80, 20, 40, 0.12);
+    text-align: center;
+}
+
+/* Bed icon */
+.bed-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+}
+
+/* Registration title */
+.register-title {
+    color: #701c3a;
+    font-size: 27px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Subtitle */
+.register-subtitle {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+/* Form groups */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    color: #333333;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #f0cbd6;
+    border-radius: 7px;
+    background-color: #fff4f7;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Input focus */
+.form-group input:focus {
+    border-color: #801f43;
+    box-shadow: 0 0 4px rgba(128, 31, 67, 0.2);
+}
+
+/* Register button */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    background-color: #801f43;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Button hover */
+.btn-register:hover {
+    background-color: #5f1531;
+}
+
+/* Footer */
+.register-footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.register-footer a {
+    color: #801f43;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Error message */
+.message.error {
+    background-color: #ffe1e1;
+    color: #a00000;
+    border: 1px solid #ffbaba;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* Success message */
+.message.success {
+    background-color: #e2f5e8;
+    color: #176b35;
+    border: 1px solid #b7e4c7;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .register-card {
+        padding: 30px 22px;
+    }
+
+    .register-title {
+        font-size: 23px;
+    }
+}
+
+/* Field hints (hidden by default, shown when the input is invalid) */
+.field-hint {
+    display: none;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #b91c1c;
+}
+
+.field-hint.visible {
+    display: block;
+}
